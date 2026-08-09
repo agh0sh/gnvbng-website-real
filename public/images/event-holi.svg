@@ -1,1 +1,32 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#faf2e1"/>
+  <g stroke="#1c1b1a" stroke-width="10">
+    <circle cx="240" cy="220" r="110" fill="#e04f3a"/>
+    <circle cx="470" cy="170" r="90" fill="#f5a800"/>
+    <circle cx="600" cy="330" r="100" fill="#1b7a5b"/>
+    <circle cx="330" cy="400" r="80" fill="#2f5da8"/>
+    <circle cx="540" cy="470" r="70" fill="#7a4ea3"/>
+    <circle cx="160" cy="420" r="60" fill="#f5a800"/>
+    <circle cx="680" cy="160" r="50" fill="#e04f3a"/>
+  </g>
+  <!-- confetti -->
+  <g fill="#1c1b1a">
+    <rect x="120" y="120" width="16" height="16"/>
+    <rect x="360" y="90" width="16" height="16"/>
+    <rect x="520" y="280" width="16" height="16"/>
+    <rect x="260" y="330" width="16" height="16"/>
+    <rect x="700" y="420" width="16" height="16"/>
+    <rect x="80" y="300" width="16" height="16"/>
+    <rect x="430" y="520" width="16" height="16"/>
+    <rect x="640" y="100" width="16" height="16"/>
+  </g>
+  <!-- splashes -->
+  <g fill="#fdf8ec" stroke="#1c1b1a" stroke-width="6">
+    <circle cx="180" cy="150" r="26"/>
+    <circle cx="540" cy="120" r="22"/>
+    <circle cx="680" cy="460" r="24"/>
+    <circle cx="380" cy="330" r="20"/>
+  </g>
+  <rect x="0" y="580" width="800" height="20" fill="#1c1b1a"/>
+</svg>

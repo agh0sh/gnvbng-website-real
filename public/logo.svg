@@ -1,1 +1,35 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8ee"/>
+      <stop offset="1" stop-color="#f5ead8"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9533f"/>
+      <stop offset="1" stop-color="#a8322a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft rounded tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+
+  <!-- Sun rays -->
+  <g stroke="#e8a33d" stroke-width="22" stroke-linecap="round">
+    <line x1="256" y1="96" x2="256" y2="140"/>
+    <line x1="256" y1="332" x2="256" y2="376"/>
+    <line x1="96" y1="256" x2="140" y2="256"/>
+    <line x1="372" y1="256" x2="416" y2="256"/>
+    <line x1="143" y1="143" x2="174" y2="174"/>
+    <line x1="338" y1="338" x2="369" y2="369"/>
+    <line x1="369" y1="143" x2="338" y2="174"/>
+    <line x1="174" y1="338" x2="143" y2="369"/>
+  </g>
+
+  <!-- Sun disc -->
+  <circle cx="256" cy="236" r="104" fill="url(#sun)"/>
+
+  <!-- Green water waves -->
+  <path d="M96 356 Q150 322 204 356 T312 356 T420 356 V416 Q366 382 312 416 T204 416 T96 416 Z" fill="#1b7a5b"/>
+  <path d="M110 380 Q164 352 218 380 T326 380 T434 380" fill="none" stroke="#2f9c77" stroke-width="12" stroke-linecap="round"/>
+</svg>

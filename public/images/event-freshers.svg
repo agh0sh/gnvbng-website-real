@@ -1,1 +1,23 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#faf2e1"/>
+  <rect x="0" y="0" width="800" height="180" fill="#1b7a5b" stroke="#1c1b1a" stroke-width="10"/>
+  <circle cx="660" cy="90" r="52" fill="#f5a800" stroke="#1c1b1a" stroke-width="10"/>
+  <!-- mortarboard -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <path d="M400 200 L120 330 L400 450 L680 330 Z" fill="#1c1b1a"/>
+    <path d="M400 200 L400 450" fill="none" stroke="#fdf8ec" stroke-width="6"/>
+    <path d="M120 330 L680 330" fill="none" stroke="#fdf8ec" stroke-width="6"/>
+    <rect x="352" y="450" width="96" height="34" fill="#f5a800"/>
+    <path d="M420 484 L420 540" stroke-width="10"/>
+    <circle cx="420" cy="556" r="18" fill="#f5a800"/>
+  </g>
+  <!-- stars -->
+  <g fill="#fdf8ec">
+    <circle cx="220" cy="420" r="12"/>
+    <circle cx="560" cy="240" r="12"/>
+    <circle cx="640" cy="500" r="12"/>
+    <circle cx="150" cy="260" r="10"/>
+  </g>
+  <rect x="0" y="580" width="800" height="20" fill="#1c1b1a"/>
+</svg>

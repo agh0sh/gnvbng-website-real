@@ -1,1 +1,59 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#faf2e1"/>
+  <!-- stage arc -->
+  <path d="M0 700 Q800 500 1600 700 V900 H0 Z" fill="#efe5cf" stroke="#1c1b1a" stroke-width="10"/>
+  <!-- dancer 1 (red) -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <circle cx="480" cy="300" r="44" fill="#e04f3a"/>
+    <path d="M420 620 L380 470 L520 470 L540 620 Z" fill="#e04f3a"/>
+    <line x1="430" y1="500" x2="320" y2="380" stroke-width="14" stroke-linecap="square"/>
+    <line x1="530" y1="500" x2="620" y2="360" stroke-width="14" stroke-linecap="square"/>
+    <line x1="440" y1="640" x2="400" y2="800" stroke-width="14"/>
+    <line x1="520" y1="640" x2="560" y2="800" stroke-width="14"/>
+    <path d="M380 470 L320 380 L340 350 L430 430 Z" fill="#f5a800"/>
+    <path d="M520 470 L620 360 L590 330 L500 430 Z" fill="#f5a800"/>
+  </g>
+  <!-- dancer 2 (green) -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <circle cx="800" cy="270" r="44" fill="#1b7a5b"/>
+    <path d="M740 600 L700 440 L860 440 L820 600 Z" fill="#1b7a5b"/>
+    <line x1="750" y1="470" x2="660" y2="330" stroke-width="14" stroke-linecap="square"/>
+    <line x1="810" y1="470" x2="920" y2="330" stroke-width="14" stroke-linecap="square"/>
+    <line x1="760" y1="620" x2="720" y2="800" stroke-width="14"/>
+    <line x1="800" y1="620" x2="860" y2="800" stroke-width="14"/>
+    <path d="M700 440 L660 330 L690 300 L740 400 Z" fill="#f5a800"/>
+    <path d="M860 440 L920 330 L890 300 L830 400 Z" fill="#f5a800"/>
+  </g>
+  <!-- dancer 3 (blue) -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <circle cx="1120" cy="310" r="44" fill="#2f5da8"/>
+    <path d="M1060 630 L1010 480 L1170 480 L1190 630 Z" fill="#2f5da8"/>
+    <line x1="1070" y1="510" x2="960" y2="400" stroke-width="14" stroke-linecap="square"/>
+    <line x1="1170" y1="510" x2="1260" y2="380" stroke-width="14" stroke-linecap="square"/>
+    <line x1="1080" y1="650" x2="1040" y2="800" stroke-width="14"/>
+    <line x1="1160" y1="650" x2="1210" y2="800" stroke-width="14"/>
+    <path d="M1010 480 L960 400 L985 370 L1060 450 Z" fill="#f5a800"/>
+    <path d="M1170 480 L1260 380 L1230 350 L1140 450 Z" fill="#f5a800"/>
+  </g>
+  <!-- musical notes -->
+  <g stroke="#1c1b1a" stroke-width="12" stroke-linecap="square">
+    <circle cx="300" cy="240" r="20" fill="#e04f3a"/>
+    <line x1="312" y1="250" x2="312" y2="120"/>
+    <path d="M312 120 Q360 130 344 170 Q332 150 312 152" fill="#e04f3a" stroke="none"/>
+    <circle cx="1300" cy="180" r="20" fill="#1b7a5b"/>
+    <line x1="1312" y1="190" x2="1312" y2="70"/>
+    <path d="M1312 70 Q1360 80 1344 120 Q1332 100 1312 102" fill="#1b7a5b" stroke="none"/>
+    <circle cx="760" cy="120" r="18" fill="#f5a800"/>
+    <line x1="770" y1="130" x2="770" y2="40"/>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="800" width="1600" height="100" fill="#1c1b1a"/>
+  <g fill="#fdf8ec">
+    <circle cx="240" cy="830" r="12"/>
+    <circle cx="500" cy="845" r="12"/>
+    <circle cx="800" cy="828" r="12"/>
+    <circle cx="1120" cy="848" r="12"/>
+    <circle cx="1380" cy="832" r="12"/>
+  </g>
+</svg>

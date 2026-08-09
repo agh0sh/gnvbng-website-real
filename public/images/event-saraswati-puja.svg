@@ -1,1 +1,23 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#faf2e1"/>
+  <rect x="0" y="0" width="800" height="200" fill="#2f5da8" stroke="#1c1b1a" stroke-width="10"/>
+  <circle cx="120" cy="100" r="56" fill="#f5a800" stroke="#1c1b1a" stroke-width="10"/>
+  <!-- swan -->
+  <g stroke="#1c1b1a" stroke-width="8" stroke-linejoin="round">
+    <circle cx="600" cy="150" r="30" fill="#fdf8ec"/>
+    <path d="M600 178 Q600 260 660 280 Q620 260 610 300 L640 300 Q640 300 640 250" fill="none" stroke-width="10"/>
+    <path d="M600 178 Q540 260 470 280 Q520 260 550 320" fill="none" stroke-width="10"/>
+    <circle cx="592" cy="140" r="5" fill="#1c1b1a"/>
+  </g>
+  <!-- book -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <path d="M240 360 Q400 300 400 360 Q400 300 560 360 V520 Q400 460 240 520 Z" fill="#e04f3a"/>
+    <path d="M400 360 V460" fill="none"/>
+    <path d="M240 520 Q400 460 560 520 V560 Q400 500 240 560 Z" fill="#fdf8ec"/>
+  </g>
+  <!-- pen -->
+  <line x1="620" y1="540" x2="560" y2="440" stroke="#1c1b1a" stroke-width="10" stroke-linecap="square"/>
+  <circle cx="624" cy="548" r="12" fill="#e04f3a" stroke="#1c1b1a" stroke-width="8"/>
+  <rect x="0" y="580" width="800" height="20" fill="#1c1b1a"/>
+</svg>

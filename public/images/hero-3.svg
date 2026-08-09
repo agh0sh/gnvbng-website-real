@@ -1,1 +1,43 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#faf2e1"/>
+  <!-- big low sun -->
+  <circle cx="560" cy="430" r="190" fill="#f5a800" stroke="#1c1b1a" stroke-width="12"/>
+  <!-- sun rays -->
+  <g stroke="#f5a800" stroke-width="14" stroke-linecap="square">
+    <line x1="560" y1="170" x2="560" y2="230"/>
+    <line x1="560" y1="630" x2="560" y2="690"/>
+    <line x1="300" y1="430" x2="360" y2="430"/>
+    <line x1="760" y1="430" x2="820" y2="430"/>
+    <line x1="370" y1="240" x2="410" y2="280"/>
+    <line x1="710" y1="580" x2="750" y2="620"/>
+    <line x1="750" y1="240" x2="710" y2="280"/>
+    <line x1="410" y1="580" x2="370" y2="620"/>
+  </g>
+  <!-- flying birds -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linecap="square" fill="none">
+    <path d="M1050 220 Q1080 190 1110 220 Q1140 190 1170 220"/>
+    <path d="M1200 150 Q1226 124 1252 150 Q1278 124 1304 150"/>
+  </g>
+  <!-- river -->
+  <path d="M0 640 Q200 600 400 640 T800 640 T1200 640 T1600 640 V900 H0 Z" fill="#2f5da8" stroke="#1c1b1a" stroke-width="10"/>
+  <path d="M0 720 Q220 690 440 720 T880 720 T1320 720 T1600 716 V900 H0 Z" fill="#1b7a5b" stroke="#1c1b1a" stroke-width="10"/>
+  <!-- boat -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <path d="M700 640 Q800 720 980 640 Z" fill="#7a4ea3"/>
+    <line x1="840" y1="650" x2="840" y2="430" stroke-width="14"/>
+    <path d="M850 430 L1050 560 L850 600 Z" fill="#fdf8ec"/>
+    <path d="M850 430 L660 570 L850 620 Z" fill="#e04f3a"/>
+  </g>
+  <!-- lotus -->
+  <g stroke="#1c1b1a" stroke-width="8" stroke-linejoin="round">
+    <path d="M1270 640 Q1250 560 1270 520 Q1290 560 1270 640 Z" fill="#e04f3a"/>
+    <path d="M1270 640 Q1190 600 1180 560 Q1240 560 1270 640 Z" fill="#f5a800"/>
+    <path d="M1270 640 Q1350 600 1360 560 Q1300 560 1270 640 Z" fill="#f5a800"/>
+    <circle cx="1270" cy="540" r="14" fill="#f5a800"/>
+    <path d="M1240 640 Q1260 660 1270 680 Q1280 660 1300 640 Z" fill="#1b7a5b"/>
+  </g>
+  <!-- bank -->
+  <rect x="0" y="800" width="1600" height="100" fill="#1c1b1a"/>
+  <path d="M0 800 Q200 760 420 800 T840 800 T1260 800 T1600 800" fill="none" stroke="#1c1b1a" stroke-width="8"/>
+</svg>

@@ -1,1 +1,31 @@
-[FILE_TOO_LARGE]: The combined read_files output exceeded the 100,000 character hard limit. This file was truncated after 0 characters. Read it separately or use code_search for the relevant section.
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#faf2e1"/>
+  <!-- sun -->
+  <circle cx="400" cy="230" r="120" fill="#f5a800" stroke="#1c1b1a" stroke-width="10"/>
+  <g stroke="#f5a800" stroke-width="12" stroke-linecap="square">
+    <line x1="400" y1="50" x2="400" y2="92"/>
+    <line x1="400" y1="368" x2="400" y2="410"/>
+    <line x1="222" y1="230" x2="264" y2="230"/>
+    <line x1="536" y1="230" x2="578" y2="230"/>
+    <line x1="275" y1="105" x2="304" y2="134"/>
+    <line x1="496" y1="326" x2="525" y2="355"/>
+    <line x1="525" y1="105" x2="496" y2="134"/>
+    <line x1="304" y1="326" x2="275" y2="355"/>
+  </g>
+  <!-- river -->
+  <path d="M0 430 Q200 400 400 430 T800 430 V600 H0 Z" fill="#2f5da8" stroke="#1c1b1a" stroke-width="10"/>
+  <path d="M0 500 Q220 475 440 500 T800 498 V600 H0 Z" fill="#1b7a5b" stroke="#1c1b1a" stroke-width="10"/>
+  <!-- boat -->
+  <g stroke="#1c1b1a" stroke-width="10" stroke-linejoin="round">
+    <path d="M300 430 Q400 500 560 430 Z" fill="#7a4ea3"/>
+    <line x1="430" y1="440" x2="430" y2="280" stroke-width="12"/>
+    <path d="M438 280 L590 380 L438 410 Z" fill="#fdf8ec"/>
+    <path d="M438 280 L280 390 L438 430 Z" fill="#e04f3a"/>
+  </g>
+  <g fill="#1c1b1a">
+    <circle cx="140" cy="140" r="10"/>
+    <circle cx="660" cy="120" r="10"/>
+  </g>
+  <rect x="0" y="580" width="800" height="20" fill="#1c1b1a"/>
+</svg>
