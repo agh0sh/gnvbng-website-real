@@ -1,4 +1,14 @@
-import { ArrowUpRight, Banknote, CreditCard, Smartphone } from "lucide-react";
+import { Link } from "react-router";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Banknote,
+  CreditCard,
+  Heart,
+  Smartphone,
+} from "lucide-react";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import {
   paypalUrl,
@@ -16,136 +26,147 @@ export default function Donate() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="nb-container page-hero__inner">
-          <span className="kicker">Support Our Community</span>
-          <h1 className="page-hero__title">Donate</h1>
-          <p className="page-hero__sub">
-            Your contribution helps us celebrate and preserve Bengali culture in
-            Gainesville.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        kicker="Support Our Community"
+        title="Donate"
+        sub="Your contribution helps us celebrate and preserve Bengali culture in Gainesville."
+      />
 
-      <section className="nb-section">
-        <div className="nb-container">
-          <div className="section-head">
-            <span className="kicker kicker--green">Ways to Give</span>
-            <h2 className="section-title">Donate for Upcoming Puja</h2>
-            <p className="section-sub">
-              Choose from the payment methods below. All donations are tax-deductible
-              under our 501(c)(3) certification.
-            </p>
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <span className="kicker">Ways to Give</span>
+              <h2 className="section-title">Donate for Upcoming Puja</h2>
+              <p className="section-sub">
+                Choose from the payment methods below. All donations are
+                tax-deductible under our 501(c)(3) certification.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid--2">
+            <Reveal>
+              <div
+                className="card card--hover info-card"
+                style={{ height: "100%" }}
+              >
+                <div className="info-card__head">
+                  <h3>Zelle</h3>
+                  <span className="badge-preferred">Preferred</span>
+                </div>
+                <p>
+                  Send your Membership / Puja Subscription / Donation directly
+                  through your bank.
+                </p>
+                <div className="info-card__detail">
+                  <Smartphone size={20} aria-hidden="true" /> {zelleNumber}
+                </div>
+                <p style={{ fontSize: "0.92rem" }}>
+                  Recipient: <strong>{zelleRecipient}</strong>. Please include
+                  your name in the transaction notes.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div
+                className="card card--hover info-card"
+                style={{ height: "100%" }}
+              >
+                <div className="info-card__head">
+                  <h3>Venmo</h3>
+                  <span className="badge-preferred">Preferred</span>
+                </div>
+                <p>Pay easily through the Venmo app.</p>
+                <div className="info-card__detail">
+                  <Banknote size={20} aria-hidden="true" /> {venmoHandle}
+                </div>
+                <p style={{ fontSize: "0.92rem" }}>
+                  Please include your name in the transaction notes.
+                </p>
+                <div className="info-card__actions">
+                  <a
+                    href={venmoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--maroon btn--sm"
+                  >
+                    Pay with Venmo <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal>
+              <div
+                className="card card--hover info-card"
+                style={{ height: "100%" }}
+              >
+                <div className="info-card__head">
+                  <h3>PayPal</h3>
+                </div>
+                <p>Donate using PayPal or a debit/credit card.</p>
+                <div className="info-card__actions">
+                  <a
+                    href={paypalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--gold btn--sm"
+                  >
+                    <CreditCard size={16} aria-hidden="true" /> Donate with
+                    PayPal
+                  </a>
+                  <span
+                    style={{ fontSize: "0.88rem", color: "var(--ink-soft)" }}
+                  >
+                    One-time or monthly donation on the next page.
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div
+                className="card card--hover info-card"
+                style={{ height: "100%" }}
+              >
+                <div className="info-card__head">
+                  <h3>501(c)(3) Nonprofit</h3>
+                  <BadgeCheck
+                    size={26}
+                    aria-hidden="true"
+                    style={{ color: "var(--green)" }}
+                  />
+                </div>
+                <p>
+                  All donations are tax-deductible. GNVBNG is a registered
+                  501(c)(3) nonprofit organization.
+                </p>
+                <div className="info-card__actions">
+                  <Link to="/nonprofit" className="btn btn--outline btn--sm">
+                    Learn more about our certification{" "}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="nb-grid nb-grid--2">
-            {/* Zelle */}
-            <div className="nb-card nb-card--hover donate-card">
-              <div className="donate-card__head">
-                <h3>Zelle</h3>
-                <span className="badge-preferred">Preferred</span>
-              </div>
-              <p className="donate-card__text">
-                Send your Membership / Puja Subscription / Donation directly through
-                your bank.
-              </p>
-              <div className="donate-card__detail">
-                <Smartphone size={20} /> {zelleNumber}
-              </div>
-              <p className="donate-card__text" style={{ fontSize: "0.9rem" }}>
-                Recipient: <strong>{zelleRecipient}</strong>. Please include your name
-                in the transaction notes.
+          <Reveal>
+            <div className="note-card">
+              <Heart
+                size={26}
+                aria-hidden="true"
+                style={{ flexShrink: 0, color: "var(--maroon-soft)" }}
+              />
+              <p>
+                <strong>Thank you!</strong> Donations, cash or in kind, may be
+                treated as tax-deductible under our IRS 501(c)(3) status.
+                Receipts are provided for documentation purposes.
               </p>
             </div>
-
-            {/* Venmo */}
-            <div className="nb-card nb-card--hover donate-card">
-              <div className="donate-card__head">
-                <h3>Venmo</h3>
-                <span className="badge-preferred badge-preferred--alt">Preferred</span>
-              </div>
-              <p className="donate-card__text">Pay easily through the Venmo app.</p>
-              <div className="donate-card__detail">
-                <Banknote size={20} /> {venmoHandle}
-              </div>
-              <p className="donate-card__text" style={{ fontSize: "0.9rem" }}>
-                Please include your name in the transaction notes.
-              </p>
-              <div className="donate-card__actions">
-                <a
-                  href={venmoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nb-btn nb-btn--blue nb-btn--sm"
-                >
-                  Pay with Venmo <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </div>
-
-            {/* PayPal */}
-            <div className="nb-card nb-card--hover donate-card">
-              <div className="donate-card__head">
-                <h3>PayPal</h3>
-              </div>
-              <p className="donate-card__text">
-                Donate using PayPal or a debit/credit card.
-              </p>
-              <div className="donate-card__actions">
-                <a
-                  href={paypalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nb-btn nb-btn--gold nb-btn--sm"
-                >
-                  <CreditCard size={16} /> Donate with PayPal
-                </a>
-                <span style={{ fontSize: "0.84rem", color: "var(--nb-ink-soft)" }}>
-                  One-time or monthly donation on the next page.
-                </span>
-              </div>
-            </div>
-
-            {/* Certification note */}
-            <div className="nb-card nb-card--hover donate-card">
-              <div className="donate-card__head">
-                <h3>501(c)(3) Nonprofit</h3>
-              </div>
-              <p className="donate-card__text">
-                All donations are tax-deductible. GNVBNG is a registered 501(c)(3)
-                nonprofit organization.
-              </p>
-              <div className="donate-card__actions">
-                <a
-                  href="/nonprofit"
-                  className="nb-btn nb-btn--outline nb-btn--sm"
-                >
-                  Learn more about our certification <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="nb-card"
-            style={{
-              marginTop: "2rem",
-              padding: "1.2rem 1.5rem",
-              display: "flex",
-              gap: "0.8rem",
-              alignItems: "flex-start",
-              background: "var(--nb-muted)",
-            }}
-          >
-            <span style={{ fontSize: "1.4rem" }} aria-hidden="true">
-              💛
-            </span>
-            <p className="section-sub" style={{ margin: 0 }}>
-              <strong>Thank you!</strong> Donations, cash or in kind, may be treated as
-              tax-deductible under our IRS 501(c)(3) status. Receipts are provided for
-              documentation purposes.
-            </p>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

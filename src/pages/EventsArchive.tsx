@@ -1,7 +1,30 @@
-import { useEffect, useState } from "react";
-import { Camera, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CalendarDays, Camera, X } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { archiveEntries, type ArchiveEntry } from "@/data/events";
+
+const FALLBACKS: Record<string, string> = {
+  "Durga Puja": "/images/event-durga-puja.svg",
+  "Holi Festival": "/images/event-holi.svg",
+  "Freshers' Welcome": "/images/event-freshers.svg",
+};
+
+function ArchiveImage({ entry }: { entry: ArchiveEntry }) {
+  const fallback = FALLBACKS[entry.name] ?? "/images/hero-1.svg";
+  return (
+    <img
+      src={entry.image ?? fallback}
+      alt={`${entry.name} ${entry.year}`}
+      loading="lazy"
+      onError={(e) => {
+        const img = e.currentTarget;
+        if (!img.src.endsWith(fallback)) img.src = fallback;
+      }}
+    />
+  );
+}
 
 export default function EventsArchive() {
   usePageMeta(
@@ -10,9 +33,11 @@ export default function EventsArchive() {
   );
 
   const [selected, setSelected] = useState<ArchiveEntry | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!selected) return;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
     };
@@ -26,117 +51,95 @@ export default function EventsArchive() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="nb-container page-hero__inner">
-          <span className="kicker">Moments From Our Community</span>
-          <h1 className="page-hero__title">Event Archives</h1>
-          <p className="page-hero__sub">Moments from our community over the years.</p>
-        </div>
-      </section>
+      <PageHero
+        kicker="Moments From Our Community"
+        title="Event Archives"
+        sub="Moments from our community over the years."
+      />
 
-      <section className="nb-section">
-        <div className="nb-container">
-          <div className="section-head">
-            <span className="kicker kicker--blue">Past Celebrations</span>
-            <h2 className="section-title">Memories From Previous Years</h2>
-            <p className="section-sub">
-              Click any event to open its photo gallery.
-            </p>
-          </div>
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <span className="kicker">Past Celebrations</span>
+              <h2 className="section-title">Memories From Previous Years</h2>
+              <p className="section-sub">
+                Select any event to take a closer look.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="nb-grid nb-grid--3">
-            {archiveEntries.map((entry) => (
-              <button
+          <div className="grid grid--3">
+            {archiveEntries.map((entry, i) => (
+              <Reveal
                 key={`${entry.name}-${entry.year}`}
-                type="button"
-                className="nb-card nb-card--hover event-card"
-                style={{ textAlign: "left", padding: 0, border: "1px solid var(--border)", background: "var(--nb-card)", cursor: "pointer", width: "100%" }}
-                onClick={() => setSelected(entry)}
-                aria-label={`Open ${entry.name} ${entry.year} gallery`}
+                delay={(i % 3) * 0.08}
               >
-                <div className="event-card__media">
-                  <img src={entry.image} alt={`${entry.name} ${entry.year}`} loading="lazy" />
-                </div>
-                <div className="event-card__body">
-                  <h3 className="event-card__title">{entry.name}</h3>
-                  <div className="event-card__meta">
-                    <span>📅 {entry.year}</span>
-                  </div>
-                  <p className="event-card__desc">{entry.description}</p>
+                <button
+                  type="button"
+                  className="card card--hover event-card"
+                  onClick={() => setSelected(entry)}
+                  aria-label={`Open ${entry.name} ${entry.year} details`}
+                >
                   <span
-                    className="nb-btn nb-btn--outline nb-btn--sm"
-                    style={{ alignSelf: "flex-start", pointerEvents: "none" }}
+                    className="event-card__media"
+                    style={{ display: "block" }}
                   >
-                    <Camera size={15} /> View Gallery
+                    <ArchiveImage entry={entry} />
+                    <span className="event-card__date-badge">
+                      <CalendarDays size={14} aria-hidden="true" /> {entry.year}
+                    </span>
                   </span>
-                </div>
-              </button>
+                  <span className="event-card__body">
+                    <span className="event-card__title">{entry.name}</span>
+                    <span className="event-card__desc">
+                      {entry.description}
+                    </span>
+                    <span
+                      className="btn btn--outline btn--sm event-card__link"
+                      aria-hidden="true"
+                    >
+                      <Camera size={15} /> View Gallery
+                    </span>
+                  </span>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Lightbox */}
       {selected && (
         <div
+          className="lightbox"
           role="dialog"
           aria-modal="true"
           aria-label={`${selected.name} ${selected.year} gallery`}
           onClick={() => setSelected(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 100,
-            background: "rgba(30, 24, 20, 0.82)",
-            backdropFilter: "blur(6px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "1.2rem",
-          }}
         >
           <div
-            className="nb-card"
+            className="card lightbox__panel"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: 760, width: "100%", overflow: "hidden", padding: 0, position: "relative" }}
           >
             <button
+              ref={closeRef}
               type="button"
+              className="lightbox__close"
               onClick={() => setSelected(null)}
               aria-label="Close gallery"
-              style={{
-                position: "absolute",
-                top: 12,
-                right: 12,
-                zIndex: 2,
-                width: 40,
-                height: 40,
-                borderRadius: 999,
-                border: "1px solid var(--border)",
-                background: "rgba(255,255,255,0.92)",
-                color: "var(--nb-ink)",
-                display: "grid",
-                placeItems: "center",
-                boxShadow: "0 4px 12px rgba(38,34,31,0.2)",
-              }}
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
-            <img
-              src={selected.image}
-              alt={`${selected.name} ${selected.year}`}
-              style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover" }}
-            />
-            <div style={{ padding: "1.6rem" }}>
-              <h3 style={{ margin: "0 0 0.3rem", fontSize: "1.4rem" }}>
+            <ArchiveImage entry={selected} />
+            <div className="lightbox__body">
+              <h3>
                 {selected.name} ({selected.year})
               </h3>
-              <p className="section-sub" style={{ margin: 0 }}>
-                {selected.description}
-              </p>
-              <div className="coming-soon" style={{ marginTop: "1.2rem" }}>
-                <Camera size={18} />
-                Full photo gallery coming soon.
+              <p>{selected.description}</p>
+              <div className="coming-soon">
+                <Camera size={18} aria-hidden="true" />
+                Full photo gallery coming soon — more photos live in our
+                Facebook group.
               </div>
             </div>
           </div>

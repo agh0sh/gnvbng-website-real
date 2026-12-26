@@ -12,17 +12,26 @@ function NavDropdown({ item }: { item: NavItem }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const location = useLocation();
-
-  useEffect(() => {
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (location.pathname !== lastPath) {
+    setLastPath(location.pathname);
     setOpen(false);
-  }, [location.pathname]);
+  }
 
   useEffect(() => {
     function onPointerDown(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
     }
     document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const hasActiveChild = item.children?.some((c) =>
@@ -30,28 +39,35 @@ function NavDropdown({ item }: { item: NavItem }) {
   );
 
   return (
-    <div className="nav__dropdown" ref={ref}>
+    <div
+      className="nav__dropdown"
+      ref={ref}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <button
         type="button"
         className={`nav__link${hasActiveChild ? " is-active" : ""}`}
         aria-expanded={open}
-        aria-haspopup="menu"
+        aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
       >
         {item.label}
         <ChevronDown
-          className="chev"
           size={13}
-          style={{ transform: open ? "rotate(180deg)" : "none" }}
+          aria-hidden="true"
+          style={{
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform .15s",
+          }}
         />
       </button>
       {open && (
-        <div className="nav__panel" role="menu">
+        <div className="nav__panel">
           {item.children?.map((child) => (
             <NavLink
               key={child.to}
               to={child.to}
-              role="menuitem"
               onClick={() => setOpen(false)}
             >
               {child.label}
@@ -65,7 +81,6 @@ function NavDropdown({ item }: { item: NavItem }) {
 
 function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
   const [openGroups, setOpenGroups] = useState<string[]>([]);
-
   const toggle = (label: string) =>
     setOpenGroups((prev) =>
       prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label],
@@ -76,15 +91,20 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
       {navItems.map((item) =>
         item.children ? (
           <div key={item.label}>
-            <button type="button" onClick={() => toggle(item.label)}>
+            <button
+              type="button"
+              onClick={() => toggle(item.label)}
+              aria-expanded={openGroups.includes(item.label)}
+            >
               {item.label}
               <ChevronDown
                 size={16}
+                aria-hidden="true"
                 style={{
                   transform: openGroups.includes(item.label)
                     ? "rotate(180deg)"
                     : "none",
-                  transition: "transform .15s ease",
+                  transition: "transform .15s",
                 }}
               />
             </button>
@@ -104,7 +124,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
           </Link>
         ),
       )}
-      <Link to="/donate" className="nb-btn nb-btn--red nb-btn--sm nav__cta" onClick={onNavigate}>
+      <Link to="/donate" className="btn btn--gold" onClick={onNavigate}>
         Donate
       </Link>
     </div>
@@ -114,21 +134,22 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
 export default function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (location.pathname !== lastPath) {
+    setLastPath(location.pathname);
     setMobileOpen(false);
-  }, [location.pathname]);
+  }
 
   return (
     <header className="site-header">
-      <div className="nb-container site-header__inner">
+      <div className="container site-header__inner">
         <Link to="/" className="brand" aria-label={`${brandName} — home`}>
           <span className="brand__logo">
-            <img src="/logo.svg" alt="" width={54} height={54} />
+            <img src="/logo.svg" alt="" width={52} height={52} />
           </span>
-          <span className="brand__text">
+          <span>
             <span className="brand__name">{brandName}</span>
-            <span className="brand__tagline">— {tagline}</span>
+            <span className="brand__tagline">{tagline}</span>
           </span>
         </Link>
 
@@ -140,13 +161,19 @@ export default function SiteHeader() {
               <NavLink
                 key={item.to}
                 to={item.to!}
-                className={({ isActive }) => `nav__link${isActive ? " is-active" : ""}`}
+                className={({ isActive }) =>
+                  `nav__link${isActive ? " is-active" : ""}`
+                }
               >
                 {item.label}
               </NavLink>
             ),
           )}
-          <Link to="/donate" className="nb-btn nb-btn--red nb-btn--sm">
+          <Link
+            to="/donate"
+            className="btn btn--gold btn--sm"
+            style={{ marginLeft: "0.5rem" }}
+          >
             Donate
           </Link>
         </nav>

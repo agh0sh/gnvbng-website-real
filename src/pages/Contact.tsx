@@ -1,9 +1,36 @@
-import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Facebook, Loader2, Mail, MapPin, Send } from "lucide-react";
+import { Link } from "react-router";
+import {
+  ArrowRight,
+  CalendarHeart,
+  Facebook,
+  HandHeart,
+  Mail,
+  MapPin,
+  Users,
+} from "lucide-react";
+import PageHero from "@/components/PageHero";
+import AlpanaDivider from "@/components/AlpanaDivider";
+import Reveal from "@/components/Reveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { contactEmail, facebookUrl, poBox } from "@/data/site";
 
-type Status = "idle" | "sending" | "success" | "error";
+const waysIn = [
+  {
+    icon: HandHeart,
+    title: "Volunteer",
+    text: "Help set up, serve food, run the cultural program, or photograph the day — every celebration runs on volunteers.",
+  },
+  {
+    icon: Users,
+    title: "Become a Member",
+    text: "Membership and puja subscriptions keep the association running. Ask in the Facebook group and we'll point you to the right person.",
+  },
+  {
+    icon: CalendarHeart,
+    title: "Share an Idea",
+    text: "A performance, a workshop, a Bengali language class for kids — if it brings the community together, we want to hear it.",
+  },
+];
 
 export default function Contact() {
   usePageMeta(
@@ -11,228 +38,134 @@ export default function Contact() {
     "Get involved and stay connected with the Gainesville Bengali Association — volunteer, ask questions, or join our community.",
   );
 
-  const [status, setStatus] = useState<Status>("idle");
-  const [message, setMessage] = useState("");
-
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    setStatus("sending");
-    setMessage("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-        }),
-      });
-
-      let ok = res.ok;
-      try {
-        const body = await res.json();
-        ok = ok && body?.ok !== false;
-      } catch {
-        // Endpoint returned non-JSON (e.g. SPA fallback in the local preview).
-        ok = false;
-      }
-
-      if (ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-        setMessage(
-          "We couldn't reach the message service from this preview. The form is fully wired for production — deploy to Vercel (with EMAILOCTOPUS_API_KEY set) and submissions will be delivered to the association's inbox.",
-        );
-      }
-    } catch {
-      setStatus("error");
-      setMessage(
-        "We couldn't send your message right now. Please try again shortly, or reach us through our Facebook page.",
-      );
-    }
-  }
-
   return (
     <>
-      <section className="page-hero">
-        <div className="nb-container page-hero__inner">
-          <span className="kicker">Get Involved</span>
-          <h1 className="page-hero__title">Contact Us</h1>
-          <p className="page-hero__sub">
-            Get involved and stay connected with our community.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        kicker="Get Involved"
+        title="Contact Us"
+        sub="Get involved and stay connected with our community."
+      />
 
-      <section className="nb-section">
-        <div className="nb-container">
-          <div className="nb-grid nb-grid--2" style={{ alignItems: "start" }}>
-            {/* Form */}
-            <div>
-              <div className="section-head" style={{ marginBottom: "1.4rem" }}>
-                <span className="kicker kicker--red">Get Involved</span>
-                <h2 className="section-title" style={{ fontSize: "clamp(1.6rem,3.6vw,2.2rem)" }}>
-                  Send Us a Message
-                </h2>
-                <p className="section-sub">
-                  Tell us how you'd like to get involved — volunteering, membership,
-                  event ideas, or questions.
-                </p>
-              </div>
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <span className="kicker">Say Hello</span>
+              <h2 className="section-title">The Fastest Way to Reach Us</h2>
+              <p className="section-sub">
+                Our community lives in our Facebook group — that's where event
+                announcements, photos, volunteer calls, and introductions
+                happen. New to Gainesville? Introduce yourself there and we'll
+                take it from there.
+              </p>
+            </div>
+          </Reveal>
 
-              <form className="nb-form" onSubmit={handleSubmit}>
-                <div className="nb-field">
-                  <label htmlFor="name">
-                    Name <span className="req">*</span>
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    className="nb-input"
-                    placeholder="Your full name"
-                  />
-                </div>
-                <div className="nb-field">
-                  <label htmlFor="email">
-                    Email <span className="req">*</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    className="nb-input"
-                    placeholder="you@example.com"
-                  />
-                </div>
-                <div className="nb-field">
-                  <label htmlFor="message">How can we help you get more involved?</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    className="nb-textarea"
-                    placeholder="I'd love to volunteer at the next Durga Puja…"
-                  />
-                </div>
-
+          <div className="grid grid--3">
+            <Reveal>
+              <div
+                className="card card--hover connect-card"
+                style={{ height: "100%" }}
+              >
+                <span className="connect-card__icon" aria-hidden="true">
+                  <Facebook size={24} />
+                </span>
                 <div>
-                  <button
-                    type="submit"
-                    className="nb-btn"
-                    disabled={status === "sending"}
-                    style={{ width: "100%", justifyContent: "center" }}
+                  <h3>Facebook Group</h3>
+                  <p>Announcements, photos, and community updates.</p>
+                  <a
+                    href={facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--maroon btn--sm"
                   >
-                    {status === "sending" ? (
-                      <>
-                        <Loader2 size={17} className="spin" style={{ animation: "spin 1s linear infinite" }} />
-                        Sending…
-                      </>
-                    ) : (
-                      <>
-                        <Send size={17} /> Send Message
-                      </>
-                    )}
-                  </button>
-                  <p className="nb-form__note" style={{ marginTop: "0.9rem" }}>
-                    This site is protected by reCAPTCHA and the Google{" "}
-                    <a
-                      href="https://policies.google.com/privacy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ textDecoration: "underline" }}
-                    >
-                      Privacy Policy
-                    </a>{" "}
-                    and{" "}
-                    <a
-                      href="https://policies.google.com/terms"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ textDecoration: "underline" }}
-                    >
-                      Terms of Service
-                    </a>{" "}
-                    apply.
+                    <Facebook size={15} aria-hidden="true" /> Join us on
+                    Facebook
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div
+                className="card card--hover connect-card"
+                style={{ height: "100%" }}
+              >
+                <span className="connect-card__icon" aria-hidden="true">
+                  <MapPin size={24} />
+                </span>
+                <div>
+                  <h3>Mailing Address</h3>
+                  <p>{poBox}</p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.16}>
+              <div
+                className="card card--hover connect-card"
+                style={{ height: "100%" }}
+              >
+                <span className="connect-card__icon" aria-hidden="true">
+                  <Mail size={24} />
+                </span>
+                <div>
+                  <h3>Email</h3>
+                  <p>
+                    {contactEmail} — we're setting up an association inbox.
+                    Until then, the Facebook group is the best way to reach us.
                   </p>
                 </div>
-              </form>
-
-              {status === "success" && (
-                <div className="form-status form-status--success" role="status" style={{ marginTop: "1.2rem" }}>
-                  <CheckCircle2 size={20} style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span>
-                    Thank you! Your message has been sent to the Gainesville Bengali
-                    Association. We'll get back to you soon.
-                  </span>
-                </div>
-              )}
-              {status === "error" && (
-                <div className="form-status form-status--error" role="alert" style={{ marginTop: "1.2rem" }}>
-                  <AlertCircle size={20} style={{ flexShrink: 0, marginTop: 2 }} />
-                  <span>{message}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Connect With Us */}
-            <div>
-              <div className="section-head" style={{ marginBottom: "1.4rem" }}>
-                <span className="kicker kicker--blue">Connect With Us</span>
-                <h2 className="section-title" style={{ fontSize: "clamp(1.6rem,3.6vw,2.2rem)" }}>
-                  Find Us &amp; Follow Us
-                </h2>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.4rem" }}>
-                <div className="nb-card nb-card--hover connect-card">
-                  <span className="connect-card__icon" aria-hidden="true">
-                    <MapPin size={22} />
-                  </span>
-                  <div>
-                    <h3>Address</h3>
-                    <p>{poBox}</p>
-                  </div>
-                </div>
-                <div className="nb-card nb-card--hover connect-card">
-                  <span className="connect-card__icon" aria-hidden="true" style={{ background: "rgba(47,93,168,0.09)", color: "var(--nb-blue)" }}>
-                    <Facebook size={22} />
-                  </span>
-                  <div>
-                    <h3>Social</h3>
-                    <p>Join us on Facebook for announcements, photos, and updates.</p>
-                    <a
-                      href={facebookUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nb-btn nb-btn--sm nb-btn--blue"
-                      style={{ marginTop: "0.9rem" }}
-                    >
-                      <Facebook size={15} /> Join us on Facebook
-                    </a>
-                  </div>
-                </div>
-                <div className="nb-card nb-card--hover connect-card">
-                  <span className="connect-card__icon" aria-hidden="true" style={{ background: "rgba(27,122,91,0.09)", color: "var(--nb-green)" }}>
-                    <Mail size={22} />
-                  </span>
-                  <div>
-                    <h3>Email</h3>
-                    <p>{contactEmail}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </Reveal>
           </div>
+
+          <AlpanaDivider />
+
+          <Reveal>
+            <div className="section-head" style={{ marginTop: "1.5rem" }}>
+              <span className="kicker">Ways In</span>
+              <h2 className="section-title">
+                How Would You Like to Get Involved?
+              </h2>
+            </div>
+          </Reveal>
+          <div className="grid grid--3">
+            {waysIn.map((way, i) => (
+              <Reveal key={way.title} delay={i * 0.08}>
+                <div
+                  className="card card--hover mission-card"
+                  style={{ height: "100%" }}
+                >
+                  <span className="mission-card__icon" aria-hidden="true">
+                    <way.icon size={28} style={{ color: "var(--maroon)" }} />
+                  </span>
+                  <h3 className="mission-card__title">{way.title}</h3>
+                  <p className="mission-card__text">{way.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal>
+            <div className="banner" style={{ marginTop: "3.5rem" }}>
+              <div>
+                <span className="kicker kicker--left">First Event?</span>
+                <h2>Come Say Hello in Person</h2>
+                <p>
+                  The easiest introduction is a celebration. Pick an event,
+                  bring your appetite, and find a board member — we'll make sure
+                  you meet people.
+                </p>
+              </div>
+              <div className="banner__actions">
+                <Link to="/events" className="btn btn--gold">
+                  See Upcoming Events{" "}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
