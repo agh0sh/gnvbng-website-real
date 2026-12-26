@@ -1,32 +1,42 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { heroSlides } from "@/data/site";
 
-const SLIDE_MS = 6000;
+const SLIDE_MS = 6500;
 
 export default function HeroSlideshow() {
   const [index, setIndex] = useState(0);
-  const timer = useRef<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
 
-  const goTo = useCallback((next: number) => {
-    setIndex(((next % heroSlides.length) + heroSlides.length) % heroSlides.length);
-  }, []);
-
-  const next = useCallback(() => goTo(index + 1), [goTo, index]);
-  const prev = useCallback(() => goTo(index - 1), [goTo, index]);
+  const goTo = useCallback(
+    (next: number) =>
+      setIndex(
+        ((next % heroSlides.length) + heroSlides.length) % heroSlides.length,
+      ),
+    [],
+  );
 
   useEffect(() => {
-    timer.current = window.setInterval(() => {
-      setIndex((i) => (i + 1) % heroSlides.length);
-    }, SLIDE_MS);
-    return () => {
-      if (timer.current) window.clearInterval(timer.current);
-    };
-  }, []);
+    if (paused || reduce) return;
+    const timer = window.setInterval(
+      () => setIndex((i) => (i + 1) % heroSlides.length),
+      SLIDE_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [paused, reduce]);
 
   return (
-    <section className="hero" aria-label="Highlights">
+    <section
+      className="hero"
+      aria-label="Gainesville Bengali Association highlights"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div className="hero__slides">
         {heroSlides.map((slide, i) => (
           <div
@@ -38,46 +48,79 @@ export default function HeroSlideshow() {
             aria-hidden={i !== index}
           />
         ))}
+        <div className="hero__scrim" aria-hidden="true" />
 
-        <div className="hero__arrows">
-          <button type="button" className="hero__arrow" onClick={prev} aria-label="Previous slide">
-            <ArrowLeft size={20} />
-          </button>
-          <button type="button" className="hero__arrow" onClick={next} aria-label="Next slide">
-            <ArrowRight size={20} />
-          </button>
-        </div>
-
-        <div className="hero__dots" role="tablist" aria-label="Slideshow dots">
-          {heroSlides.map((slide, i) => (
-            <button
-              key={slide.image}
-              type="button"
-              className={`dot${i === index ? " is-active" : ""}`}
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => goTo(i)}
-            />
-          ))}
-        </div>
-
-        <div className="hero__content">
-          <div className="hero__card">
-            <span className="kicker">Gainesville Bengali Association</span>
-            <h1 className="hero__title">Celebrating Bengali Culture in Gainesville</h1>
+        <div className="container hero__content">
+          <motion.div
+            className="hero__card"
+            initial={reduce ? false : { opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="hero__eyebrow">
+              Gainesville Bengali Association · Est. 2010
+            </span>
+            <h1 className="hero__title">
+              Celebrating <em>Bengali Culture</em> in Gainesville
+            </h1>
             <p className="hero__sub">
-              Festivals, music, language, and community — GNVBNG brings the heritage
-              of Bengal to North Central Florida, and we'd love your help.
+              Festivals, music, language, and community — GNVBNG brings the
+              heritage of Bengal to North Central Florida, and everyone is
+              welcome at the table.
             </p>
             <div className="hero__actions">
-              <Link to="/contact" className="nb-btn">
+              <Link to="/events" className="btn btn--gold">
+                Explore Events <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link to="/contact" className="btn btn--ghost-light">
                 Get Involved &amp; Volunteer
               </Link>
-              <Link to="/events" className="nb-btn nb-btn--outline">
-                Explore Events
-              </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
+
+        <div className="hero__controls">
+          <button
+            type="button"
+            className="hero__arrow"
+            onClick={() => goTo(index - 1)}
+            aria-label="Previous slide"
+          >
+            <ArrowLeft size={19} aria-hidden="true" />
+          </button>
+          <div className="dots">
+            {heroSlides.map((slide, i) => (
+              <button
+                key={slide.image}
+                type="button"
+                className={`dot${i === index ? " is-active" : ""}`}
+                aria-label={`Go to slide ${i + 1}: ${slide.alt}`}
+                aria-current={i === index}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="hero__arrow"
+            onClick={() => goTo(index + 1)}
+            aria-label="Next slide"
+          >
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+        </div>
+
+        <svg
+          className="hero__wave"
+          viewBox="0 0 1440 52"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 52 C 240 8, 480 8, 720 30 C 960 52, 1200 44, 1440 12 L1440 52 Z"
+            fill="currentColor"
+          />
+        </svg>
       </div>
     </section>
   );

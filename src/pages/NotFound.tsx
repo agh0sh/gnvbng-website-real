@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import AlpanaDivider from "@/components/AlpanaDivider";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 export default function NotFound() {
@@ -9,17 +10,19 @@ export default function NotFound() {
   );
 
   return (
-    <section className="nb-container">
+    <section className="container">
       <div className="notfound">
-        <div className="notfound__num">404</div>
-        <h1 className="section-title" style={{ marginTop: "1.6rem" }}>
-          Page Not Found
-        </h1>
-        <p className="section-sub" style={{ marginBottom: "1.8rem", marginInline: "auto" }}>
-          The page you're looking for doesn't exist or has moved.
+        <AlpanaDivider />
+        <div className="notfound__num" aria-hidden="true">
+          404
+        </div>
+        <h1>Page Not Found</h1>
+        <p>
+          The page you're looking for doesn't exist or has moved — but the
+          community is right where you left it.
         </p>
-        <Link to="/" className="nb-btn">
-          <ArrowLeft size={17} /> Back to Home
+        <Link to="/" className="btn btn--maroon">
+          <ArrowLeft size={17} aria-hidden="true" /> Back to Home
         </Link>
       </div>
     </section>

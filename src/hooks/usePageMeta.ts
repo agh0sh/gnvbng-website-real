@@ -8,7 +8,9 @@ export function usePageMeta(title: string, description?: string) {
   useEffect(() => {
     document.title = title;
     if (description) {
-      let el = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+      let el = document.querySelector<HTMLMetaElement>(
+        'meta[name="description"]',
+      );
       if (!el) {
         el = document.createElement("meta");
         el.setAttribute("name", "description");

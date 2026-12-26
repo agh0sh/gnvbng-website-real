@@ -151,13 +151,13 @@ export const nonprofitCards: MissionCard[] = [
 
 /* ── Footer ─────────────────────────────────────────────────────── */
 
-export const registrationLine = "GAINESVILLE BENGALI ASSOCIATION — REGISTRATION #CH49671";
+export const registrationLine =
+  "GAINESVILLE BENGALI ASSOCIATION — REGISTRATION #CH49671";
 export const disclaimerLine =
   "A COPY OF THE OFFICIAL REGISTRATION AND FINANCIAL INFORMATION MAY BE OBTAINED FROM THE DIVISION OF CONSUMER SERVICES BY CALLING TOLL-FREE (800-435-7352) WITHIN THE STATE.";
 export const endorsementLine =
   "REGISTRATION DOES NOT IMPLY ENDORSEMENT, APPROVAL, OR RECOMMENDATION BY THE STATE.";
-export const copyrightLine =
-  "Copyright © 2024 Gainesville Bengali Association - All Rights Reserved.";
+export const copyrightLine = `Copyright © ${new Date().getFullYear()} Gainesville Bengali Association — All Rights Reserved.`;
 
 /* ── Social / contact ───────────────────────────────────────────── */
 
@@ -182,7 +182,8 @@ export const bylawsUrl = "https://gnvbng-website.vercel.app/pdfs/bylaws.pdf";
 export const durgaPujoVideoId = "b96pdUn5VQ4";
 
 /** Real photos used by the original site (media.base44.com). */
-const IMG_BASE = "https://media.base44.com/images/public/6a5a9ec358a8b914e5a9471c";
+const IMG_BASE =
+  "https://media.base44.com/images/public/6a5a9ec358a8b914e5a9471c";
 
 export const heroSlides = [
   {
